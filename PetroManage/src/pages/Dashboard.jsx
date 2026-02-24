@@ -2,7 +2,7 @@ import { Activity, TrendingUp, AlertTriangle, Wrench, BarChart3, Calendar } from
 import { motion } from 'framer-motion';
 import { useSelector } from 'react-redux';
 import { useState, useEffect } from 'react';
-import axios from '../utils/axiosConfig';
+import axios from '../config/axiosConfig';
 import MetricsCard from '../components/dashboard components/MetricsCard';
 import ProductionChart from '../components/dashboard components/ProductionChart';
 // @ts-ignore: importing a JS module without a declaration file
