@@ -25,7 +25,7 @@ export const FilterBar = ({ onFilterChange }) => {
         <label className="text-xs font-bold text-gray-500 uppercase mb-1 block">Work Order ID</label>
         <div className="relative">
           <Search className="absolute left-3 top-2.5 w-4 h-4 text-gray-400 cursor-pointer" />
-          <input 
+          <input
             type="text" value={filters.workId}
             onChange={(e) => updateFilter('workId', e.target.value)}
             placeholder="Search ID..."
@@ -72,15 +72,15 @@ export const FilterBar = ({ onFilterChange }) => {
       {/* 5. Technician */}
       <div className="w-44">
         <label className="text-xs font-bold text-gray-500 uppercase mb-1 block">Technician</label>
-        <select 
-               onChange={(e) => onFilterChange({ ...filters, technician: e.target.value })}
-               className="border rounded px-3 py-2 cursor-pointer"
-              >
-              <option value="">All Staff</option>
-              {technicians.map(name => (
-                <option key={name} value={name}>{name}</option>
-              ))}
-            </select>
+        <select
+          onChange={(e) => onFilterChange({ ...filters, technician: e.target.value })}
+          className="border rounded px-3 py-2 cursor-pointer"
+        >
+          <option value="">All Staff</option>
+          {technicians.map(name => (
+            <option key={name} value={name}>{name}</option>
+          ))}
+        </select>
       </div>
 
       <button onClick={clearAll} className="flex items-center gap-1 text-sm text-red-500 hover:text-red-700 pb-2 px-2 cursor-pointer">

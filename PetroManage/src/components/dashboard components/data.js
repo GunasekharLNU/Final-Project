@@ -10,22 +10,6 @@ export const analyticsData = {
     maintenanceDue: 3,
   },
 
-  downtimeBreakdown: [
-    { name: 'Equipment Failure', value: 35, hours: 4.3 },
-    { name: 'Maintenance', value: 28, hours: 3.5 },
-    { name: 'Setup & Changeover', value: 20, hours: 2.5 },
-    { name: 'Material Shortage', value: 12, hours: 1.5 },
-    { name: 'Other', value: 5, hours: 0.6 },
-  ],
-
-  efficiencyComparison: [
-    { name: 'Assembly', efficiency: 89, target: 90 },
-    { name: 'Packaging', efficiency: 85, target: 88 },
-    { name: 'Quality Control', efficiency: 92, target: 95 },
-    { name: 'Shipping', efficiency: 81, target: 85 },
-    { name: 'Welding', efficiency: 87, target: 90 },
-  ],
-
   productionTrends: [
     { date: '2024-11-20', efficiency: 82, downtime: 8 },
     { date: '2024-11-21', efficiency: 85, downtime: 6 },
@@ -60,8 +44,6 @@ export const analyticsData = {
   ],
 
   assets: [
-    // { id: 'A001', name: 'CNC Machine Alpha', utilization: 92, status: 'operational' },
-    // { id: 'A002', name: 'Assembly Line B', utilization: 85, status: 'operational' },
     { id: 'A003', name: 'Rig Pipeline 3', utilization: 68, status: 'maintenance' },
     { id: 'A004', name: 'North Sea Rig', utilization: 78, status: 'operational' },
     { id: 'A005', name: 'Robotic Welder', utilization: 45, status: 'idle' },

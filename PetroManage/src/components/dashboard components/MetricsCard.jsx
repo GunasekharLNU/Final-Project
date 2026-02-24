@@ -27,9 +27,8 @@ export default function MetricsCard({
         </div>
         {change !== 0 && (
           <div
-            className={`flex items-center space-x-1 text-sm font-medium ${
-              isPositive ? 'text-green-600' : 'text-red-600'
-            }`}
+            className={`flex items-center space-x-1 text-sm font-medium ${isPositive ? 'text-green-600' : 'text-red-600'
+              }`}
           >
             {isPositive ? (
               <TrendingUp className="w-4 h-4" />

@@ -38,8 +38,8 @@ export function Layout() {
                   to={item.path}
                   className={({ isActive }) => `
                     flex items-center gap-2 px-3 py-2 rounded-lg transition-colors font-medium text-sm whitespace-nowrap
-                    ${isActive 
-                      ? 'bg-slate-100 text-slate-900' 
+                    ${isActive
+                      ? 'bg-slate-100 text-slate-900'
                       : 'text-gray-700 hover:bg-gray-100 hover:text-slate-800'}
                   `}
                 >
@@ -70,3 +70,4 @@ export function Layout() {
 }
 
 export default Layout;
+

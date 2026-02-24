@@ -2,12 +2,10 @@
 import { Activity, TrendingUp, AlertTriangle, Wrench, BarChart3, Calendar } from 'lucide-react';
 import MetricsCard from './MetricsCard';
 import ProductionChart from './ProductionChart';
-// @ts-ignore: importing a JS module without a declaration file
 import AssetUtilization from './AssetUtilization';
 import MaintenancePredictor from './MaintenancePredictor';
 import RecentReports from './RecentReports';
-import { analyticsData } from '../data/dummyData';
-import { NavLink } from 'react-router-dom';
+import { analyticsData } from './data';
 
 
 
@@ -91,17 +89,7 @@ export function Dashboard() {
           </div>
         </section>
 
-        {/* Optional middle section (commented out) */}
-        {/*
-        <section>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <DowntimeBreakdown data={analyticsData.downtimeBreakdown} />
-            <EfficiencyComparison data={analyticsData.efficiencyComparison} />
-          </div>
-        </section>
-        */}
-
-        {/* Interchanged: Asset Utilization now sits with Recent Reports */}
+        {/* Asset Utilization and Recent Reports */}
         <section>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <AssetUtilization data={analyticsData.assets} />
@@ -114,4 +102,3 @@ export function Dashboard() {
 }
 
 export default Dashboard;
-``
