@@ -1,10 +1,12 @@
 package com.petromanage.dashboard_service.dto;
+
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
 @Data
 @AllArgsConstructor
 public class MaintenancePredictionDto {
+
     private Long workOrderId;
     private Long assetId;
     private String assetName;

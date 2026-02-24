@@ -42,28 +42,28 @@ public class DashboardService {
         try { 
             assets = assetClient.getAllAssets(); 
         } catch (Exception e) { 
-            System.err.println("⚠️ ASSET-SERVICE is down or empty: " + e.getMessage()); 
+            System.err.println(" ASSET-SERVICE is down or empty: " + e.getMessage()); 
         }
 
         // FETCH MAINTENANCE
         try { 
             workOrders = maintenanceClient.getAllWorkOrders(); 
         } catch (Exception e) { 
-            System.err.println("⚠️ MAINTENANCE-SERVICE is down or empty: " + e.getMessage()); 
+            System.err.println(" MAINTENANCE-SERVICE is down or empty: " + e.getMessage()); 
         }
 
         // FETCH PRODUCTION
         try { 
             productionRecords = productionClient.getProductionRecords(); 
         } catch (Exception e) { 
-            System.err.println("⚠️ PRODUCTION-SERVICE is down or empty: " + e.getMessage()); 
+            System.err.println(" PRODUCTION-SERVICE is down or empty: " + e.getMessage()); 
         }
 
         // FETCH COMPLIANCE
         try { 
             reports = complianceClient.getAllReports(); 
         } catch (Exception e) { 
-            System.err.println("⚠️ COMPLIANCE-SERVICE is down or empty: " + e.getMessage()); 
+            System.err.println(" COMPLIANCE-SERVICE is down or empty: " + e.getMessage()); 
         }
 
         // 2. Calculate Metrics from Real Data
@@ -84,15 +84,12 @@ public class DashboardService {
 
         // B. Production Efficiency (Real calculation from production records)
         double productionEfficiency = 0.0;
-        System.out.println("🔍 DEBUG: Production records count: " + productionRecords.size());
         
         if (!productionRecords.isEmpty()) {
             double totalActual = 0.0;
             double totalPlanned = 0.0;
             
             for (Map<String, Object> record : productionRecords) {
-                System.out.println("🔍 DEBUG: Production record: " + record);
-                
                 // Get actual volume from record
                 Object actualVolumeObj = record.get("actualVolume");
                 if (actualVolumeObj != null) {
@@ -100,36 +97,24 @@ public class DashboardService {
                         (Double) actualVolumeObj : 
                         Double.parseDouble(actualVolumeObj.toString());
                     totalActual += actualVolume;
-                    System.out.println("✅ DEBUG: Added actual volume: " + actualVolume + ", Total actual: " + totalActual);
                 }
                 
                 // Get planned volume from dailyPlannedTarget field
                 Object plannedTargetObj = record.get("dailyPlannedTarget");
-                System.out.println("🔍 DEBUG: dailyPlannedTarget object: " + plannedTargetObj);
                 
                 if (plannedTargetObj != null) {
                     double plannedVolume = plannedTargetObj instanceof Double ? 
                         (Double) plannedTargetObj : 
                         Double.parseDouble(plannedTargetObj.toString());
                     totalPlanned += plannedVolume;
-                    System.out.println("✅ DEBUG: Added planned volume: " + plannedVolume + ", Total planned: " + totalPlanned);
-                } else {
-                    System.out.println("⚠️ DEBUG: dailyPlannedTarget is null");
                 }
             }
-            
-            System.out.println("📊 DEBUG: Total Actual: " + totalActual + ", Total Planned: " + totalPlanned);
             
             // Calculate overall efficiency
             if (totalPlanned > 0) {
                 productionEfficiency = (totalActual / totalPlanned) * 100;
                 productionEfficiency = Math.round(productionEfficiency * 10.0) / 10.0; // Round to 1 decimal
-                System.out.println("✅ DEBUG: Production Efficiency: " + productionEfficiency + "%");
-            } else {
-                System.out.println("⚠️ DEBUG: Total planned is 0, cannot calculate efficiency");
             }
-        } else {
-            System.out.println("⚠️ DEBUG: No production records found");
         }
         
         metrics.setProductionEfficiency(productionEfficiency); 
@@ -173,13 +158,23 @@ public class DashboardService {
                 
                 // Calculate utilization for this asset
                 int assetUtilization = 0;
-                if (assetPlanned > 0) {
-                    double assetUtil = (assetActual / assetPlanned) * 100;
-                    // Cap at 100% for individual assets (realistic display)
-                    assetUtilization = (int) Math.min(100, Math.round(assetUtil));
+                
+                // Only calculate utilization for ACTIVE/OPERATIONAL assets
+                String status = asset.getStatus();
+                if (status != null && 
+                    (status.equalsIgnoreCase("ACTIVE") || status.equalsIgnoreCase("OPERATIONAL"))) {
+                    
+                    if (assetPlanned > 0) {
+                        double assetUtil = (assetActual / assetPlanned) * 100;
+                        // Cap at 100% for individual assets (realistic display)
+                        assetUtilization = (int) Math.min(100, Math.round(assetUtil));
+                    }
+                } else {
+                    // INACTIVE assets should always show 0% utilization
+                    assetUtilization = 0;
                 }
+                
                 asset.setUtilization(assetUtilization);
-                System.out.println("✅ DEBUG: Asset " + asset.getName() + " utilization: " + assetUtilization + "%");
             }
         }
 
@@ -242,14 +237,11 @@ public class DashboardService {
                         Math.round(planned * 10.0) / 10.0
                     ));
                 });
-            
-            System.out.println("✅ DEBUG: Generated " + trends.size() + " production trends from real data");
         } else {
             // Fallback to mock data if no production records
             trends.add(new ProductionTrendDto("2024-02-10", 850, 1000));
             trends.add(new ProductionTrendDto("2024-02-11", 920, 1000));
             trends.add(new ProductionTrendDto("2024-02-12", 980, 1000));
-            System.out.println("⚠️ DEBUG: Using mock production trends (no real data)");
         }
         
         response.setProductionTrends(trends);
@@ -257,13 +249,9 @@ public class DashboardService {
         // 5. Predictions - Generate from actual work orders
         List<MaintenancePredictionDto> predictions = new ArrayList<>();
         
-        // Debug logging
-        System.out.println("🔍 DEBUG: Total work orders fetched: " + workOrders.size());
-        
         for (Map<String, Object> workOrder : workOrders) {
             try {
                 String status = (String) workOrder.get("status");
-                System.out.println("🔍 DEBUG: Work Order - Status: " + status + ", Data: " + workOrder);
                 
                 // Show all work orders that need attention (not completed or cancelled)
                 if (status != null && 
@@ -305,8 +293,6 @@ public class DashboardService {
                     }
                     String priority = (String) workOrder.get("priority");
                     
-                    System.out.println("🔍 DEBUG: Creating prediction - WorkOrderId: " + workOrderId + ", AssetId: " + assetId + ", AssetName: " + assetName + ", DueDate: " + dueDate + ", Priority: " + priority);
-                    
                     if (workOrderId != null && assetId != null && assetName != null && dueDate != null && priority != null) {
                         // Calculate confidence based on priority
                         int confidence = 85;
@@ -326,20 +312,15 @@ public class DashboardService {
                             priority.toLowerCase(), 
                             confidence
                         ));
-                        System.out.println("✅ DEBUG: Prediction added successfully!");
                     }
                 }
             } catch (Exception e) {
                 System.err.println("⚠️ Error processing work order for prediction: " + e.getMessage());
-                e.printStackTrace();
             }
         }
         
-        System.out.println("🔍 DEBUG: Total predictions created: " + predictions.size());
-        
         // If no work orders found, add a mock prediction for demonstration
         if (predictions.isEmpty() && !assets.isEmpty()) {
-            System.out.println("⚠️ DEBUG: No predictions found, using mock data");
             predictions.add(new MaintenancePredictionDto(
                 0L, // mock workOrderId
                 assets.get(0).getAssetId(), 

@@ -8,7 +8,6 @@ import org.springframework.web.bind.annotation.RestController;
 import com.petromanage.dashboard_service.dto.DashboardResponse;
 import com.petromanage.dashboard_service.service.DashboardService;
 
-
 @RestController
 @RequestMapping("/api/dashboard")
 // // @CrossOrigin is handled by the API Gateway, but useful for local testing
